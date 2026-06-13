@@ -1,0 +1,192 @@
+@baseUrl = http://localhost:5000
+
+### Create line: Hauptlinie
+POST {{baseUrl}}/api/lines
+Content-Type: application/json
+
+{
+  "name": "Hauptlinie",
+  "color": "blue"
+}
+
+### Create line: Stadtlinie
+POST {{baseUrl}}/api/lines
+Content-Type: application/json
+
+{
+  "name": "Stadtlinie",
+  "color": "green"
+}
+
+### Create station: Parkhaus
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Parkhaus"
+}
+
+### Create station: Einkaufsstrasse
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Einkaufsstrasse"
+}
+
+### Create station: Hauptbahnhof
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Hauptbahnhof"
+}
+
+### Create station: Flughafen
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Flughafen"
+}
+
+### Create station: Oberstadt
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Oberstadt"
+}
+
+### Create station: Museum
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Museum"
+}
+
+### Create station: Unterstadt
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Unterstadt"
+}
+
+### Hauptlinie: Parkhaus, position 1
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 1,
+  "stationId": 1,
+  "position": 1,
+  "travelTimeFromPrevious": 0
+}
+
+### Hauptlinie: Einkaufsstrasse, position 2, 4 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 1,
+  "stationId": 2,
+  "position": 2,
+  "travelTimeFromPrevious": 4
+}
+
+### Hauptlinie: Hauptbahnhof, position 3, 7 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 1,
+  "stationId": 3,
+  "position": 3,
+  "travelTimeFromPrevious": 7
+}
+
+### Hauptlinie: Flughafen, position 4, 9 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 1,
+  "stationId": 4,
+  "position": 4,
+  "travelTimeFromPrevious": 9
+}
+
+### Stadtlinie: Oberstadt, position 1
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 2,
+  "stationId": 5,
+  "position": 1,
+  "travelTimeFromPrevious": 0
+}
+
+### Stadtlinie: Hauptbahnhof, position 2, 5 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 2,
+  "stationId": 3,
+  "position": 2,
+  "travelTimeFromPrevious": 5
+}
+
+### Stadtlinie: Museum, position 3, 2 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 2,
+  "stationId": 6,
+  "position": 3,
+  "travelTimeFromPrevious": 2
+}
+
+### Stadtlinie: Unterstadt, position 4, 3 min
+POST {{baseUrl}}/api/linestations
+Content-Type: application/json
+
+{
+  "lineId": 2,
+  "stationId": 7,
+  "position": 4,
+  "travelTimeFromPrevious": 3
+}
+
+### Get all lines with stations in correct order
+GET {{baseUrl}}/api/lines/with-stations
+
+### Trip query: Parkhaus to Hauptbahnhof
+GET {{baseUrl}}/api/trips?start=Parkhaus&destination=Hauptbahnhof
+
+### Create temporary station for update/delete test
+POST {{baseUrl}}/api/stations
+Content-Type: application/json
+
+{
+  "name": "Teststation"
+}
+
+### Update temporary station
+PUT {{baseUrl}}/api/stations/8
+Content-Type: application/json
+
+{
+  "id": 8,
+  "name": "Teststation Updated"
+}
+
+### Delete temporary station
+DELETE {{baseUrl}}/api/stations/8
+
+### Get all stations
+GET {{baseUrl}}/api/stations

@@ -1,0 +1,6 @@
+@UBahn.Api_HostAddress = http://localhost:5170
+
+GET {{UBahn.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
